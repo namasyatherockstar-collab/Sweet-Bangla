@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Playfair Display", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAF6F0;
+    color: #2A1812;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-heritage-menu {
+  background-color: #FAF6F0;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(212, 154, 42, 0.08), transparent 36%),
+    radial-gradient(circle at 88% 14%, rgba(14, 94, 99, 0.06), transparent 40%),
+    radial-gradient(circle at 50% 92%, rgba(212, 154, 42, 0.06), transparent 45%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23C59B43' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M60 8 C72 24 88 28 112 60 C88 92 72 96 60 112 C48 96 32 92 8 60 C32 28 48 24 60 8 Z'/%3E%3Ccircle cx='60' cy='60' r='16'/%3E%3Ccircle cx='60' cy='60' r='5' stroke='%230E5E63' stroke-opacity='0.08'/%3E%3Cpath d='M0 60 Q15 45 30 60 Q15 75 0 60 Z M90 60 Q105 45 120 60 Q105 75 120 60 Z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.heritage-menu-frame {
+  background-image: linear-gradient(135deg, rgba(212, 154, 42, 0.16), rgba(14, 94, 99, 0.1), rgba(212, 154, 42, 0.16));
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes softPop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes diceTumble {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-14deg) scale(1.06) translateY(-2px);
+  }
+  50% {
+    transform: rotate(12deg) scale(0.95) translateY(1px);
+  }
+  75% {
+    transform: rotate(-8deg) scale(1.04) translateY(-1px);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-soft-pop {
+  animation: softPop 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-dice-tumble {
+  animation: diceTumble 280ms cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes goldShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+@keyframes scanSweep {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(144px);
+    opacity: 0.85;
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 3.4s ease-in-out infinite;
+}
+
+.animate-gold-shimmer {
+  animation: goldShimmer 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
